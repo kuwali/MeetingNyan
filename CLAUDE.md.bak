@@ -1,0 +1,925 @@
+# MeetingNyan — macOS Menu Bar App
+
+## Project Overview
+
+A macOS menu bar app that reads Calendar.app events and alerts the user before meetings with a Nyan Cat animation flying across the full screen, plus a centered "Join Meeting" button.
+
+---
+
+## Goal
+
+Build a production-ready macOS menu bar app in Swift/SwiftUI that:
+1. Lives silently in the menu bar
+2. Polls macOS Calendar (via EventKit) for upcoming meetings
+3. Shows a full-screen overlay with Nyan Cat animation N minutes before each meeting
+4. Displays a "Join Meeting" button in the center of the screen
+5. Is configurable via a Preferences window
+
+---
+
+## Project Structure
+
+```
+MeetingNyan/
+├── CLAUDE.md
+├── MeetingNyan.xcodeproj/
+└── MeetingNyan/
+    ├── App/
+    │   ├── MeetingNyanApp.swift          # @main entry point
+    │   └── AppDelegate.swift             # NSApplicationDelegate, menu bar setup
+    ├── MenuBar/
+    │   └── MenuBarManager.swift          # NSStatusItem, dropdown menu
+    ├── Calendar/
+    │   └── CalendarManager.swift         # EventKit wrapper, meeting polling
+    ├── Overlay/
+    │   ├── OverlayWindowController.swift # NSWindow controller for full-screen overlay
+    │   ├── OverlayView.swift             # SwiftUI root view for the overlay
+    │   └── NyanCatView.swift             # Animated Nyan Cat sprite view
+    ├── Preferences/
+    │   ├── PreferencesWindowController.swift
+    │   └── PreferencesView.swift         # SwiftUI preferences UI
+    ├── Models/
+    │   └── AppSettings.swift             # UserDefaults-backed settings model
+    ├── Assets.xcassets/
+    │   └── NyanCat/                      # Nyan Cat animation frames (PNG sprites)
+    └── Info.plist
+```
+
+---
+
+## Step-by-Step Build Instructions
+
+### Step 1 — Xcode Project Setup
+
+1. Create a new Xcode project: **macOS → App**
+2. Product Name: `MeetingNyan`
+3. Interface: **SwiftUI**
+4. Language: **Swift**
+5. Uncheck "Include Tests" for now
+6. In `Info.plist`, add:
+   - `NSCalendarsUsageDescription` → `"MeetingNyan needs calendar access to alert you before meetings."`
+   - `LSUIElement` → `YES` (hides dock icon, makes it a true menu bar app)
+7. In **Signing & Capabilities**, add:
+   - `Calendar` entitlement (under App Sandbox → Calendars)
+
+---
+
+### Step 2 — App Entry Point
+
+**File: `MeetingNyan/App/MeetingNyanApp.swift`**
+
+```swift
+import SwiftUI
+
+@main
+struct MeetingNyanApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
+    var body: some Scene {
+        // No main window — this is a menu bar only app
+        Settings {
+            PreferencesView()
+        }
+    }
+}
+```
+
+---
+
+### Step 3 — AppDelegate
+
+**File: `MeetingNyan/App/AppDelegate.swift`**
+
+```swift
+import AppKit
+import SwiftUI
+
+class AppDelegate: NSObject, NSApplicationDelegate {
+    var menuBarManager: MenuBarManager?
+    var calendarManager: CalendarManager?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // Hide from dock (belt-and-suspenders alongside LSUIElement)
+        NSApp.setActivationPolicy(.accessory)
+
+        let settings = AppSettings.shared
+        calendarManager = CalendarManager(settings: settings)
+        menuBarManager = MenuBarManager(calendarManager: calendarManager!, settings: settings)
+
+        calendarManager?.requestAccessAndStart()
+    }
+}
+```
+
+---
+
+### Step 4 — Menu Bar Manager
+
+**File: `MeetingNyan/MenuBar/MenuBarManager.swift`**
+
+```swift
+import AppKit
+import SwiftUI
+
+class MenuBarManager {
+    private var statusItem: NSStatusItem
+    private let calendarManager: CalendarManager
+    private let settings: AppSettings
+
+    init(calendarManager: CalendarManager, settings: AppSettings) {
+        self.calendarManager = calendarManager
+        self.settings = settings
+        self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        setupStatusItem()
+    }
+
+    private func setupStatusItem() {
+        if let button = statusItem.button {
+            button.image = NSImage(systemSymbolName: "calendar.badge.clock", accessibilityDescription: "MeetingNyan")
+        }
+        buildMenu()
+    }
+
+    func buildMenu() {
+        let menu = NSMenu()
+
+        // Next meeting info
+        let nextMeetingItem = NSMenuItem(title: calendarManager.nextMeetingSummary(), action: nil, keyEquivalent: "")
+        nextMeetingItem.isEnabled = false
+        menu.addItem(nextMeetingItem)
+
+        menu.addItem(NSMenuItem.separator())
+
+        // Test overlay
+        menu.addItem(NSMenuItem(title: "🐱 Test Alert", action: #selector(testOverlay), keyEquivalent: "t").then {
+            $0.target = self
+        })
+
+        menu.addItem(NSMenuItem.separator())
+
+        // Preferences
+        menu.addItem(NSMenuItem(title: "Preferences...", action: #selector(openPreferences), keyEquivalent: ",").then {
+            $0.target = self
+        })
+
+        menu.addItem(NSMenuItem.separator())
+
+        // Quit
+        menu.addItem(NSMenuItem(title: "Quit MeetingNyan", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+
+        statusItem.menu = menu
+    }
+
+    @objc private func testOverlay() {
+        // Show overlay with a fake meeting for testing
+        OverlayWindowController.shared.show(meeting: Meeting(
+            title: "Test Meeting",
+            startDate: Date().addingTimeInterval(120),
+            joinURL: URL(string: "https://zoom.us")
+        ))
+    }
+
+    @objc private func openPreferences() {
+        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+}
+
+// Helper for inline configuration
+extension NSMenuItem {
+    func then(_ block: (NSMenuItem) -> Void) -> NSMenuItem {
+        block(self)
+        return self
+    }
+}
+```
+
+---
+
+### Step 5 — App Settings (UserDefaults-backed)
+
+**File: `MeetingNyan/Models/AppSettings.swift`**
+
+```swift
+import Foundation
+import Combine
+
+class AppSettings: ObservableObject {
+    static let shared = AppSettings()
+
+    // Minutes before meeting to show the alert
+    @Published var alertMinutesBefore: Int {
+        didSet { UserDefaults.standard.set(alertMinutesBefore, forKey: "alertMinutesBefore") }
+    }
+
+    // How many seconds the overlay stays visible
+    @Published var overlayDurationSeconds: Int {
+        didSet { UserDefaults.standard.set(overlayDurationSeconds, forKey: "overlayDurationSeconds") }
+    }
+
+    // Nyan Cat animation speed (points per second)
+    @Published var nyanCatSpeed: Double {
+        didSet { UserDefaults.standard.set(nyanCatSpeed, forKey: "nyanCatSpeed") }
+    }
+
+    // Nyan Cat size scale (1.0 = default)
+    @Published var nyanCatScale: Double {
+        didSet { UserDefaults.standard.set(nyanCatScale, forKey: "nyanCatScale") }
+    }
+
+    // Show overlay on all spaces/displays
+    @Published var showOnAllDisplays: Bool {
+        didSet { UserDefaults.standard.set(showOnAllDisplays, forKey: "showOnAllDisplays") }
+    }
+
+    // Play Nyan Cat sound
+    @Published var playSound: Bool {
+        didSet { UserDefaults.standard.set(playSound, forKey: "playSound") }
+    }
+
+    // Which calendars to monitor (store as array of calendar identifiers)
+    @Published var enabledCalendarIdentifiers: [String] {
+        didSet { UserDefaults.standard.set(enabledCalendarIdentifiers, forKey: "enabledCalendarIdentifiers") }
+    }
+
+    private init() {
+        let defaults = UserDefaults.standard
+        self.alertMinutesBefore = defaults.object(forKey: "alertMinutesBefore") as? Int ?? 2
+        self.overlayDurationSeconds = defaults.object(forKey: "overlayDurationSeconds") as? Int ?? 30
+        self.nyanCatSpeed = defaults.object(forKey: "nyanCatSpeed") as? Double ?? 300.0
+        self.nyanCatScale = defaults.object(forKey: "nyanCatScale") as? Double ?? 1.5
+        self.showOnAllDisplays = defaults.object(forKey: "showOnAllDisplays") as? Bool ?? true
+        self.playSound = defaults.object(forKey: "playSound") as? Bool ?? true
+        self.enabledCalendarIdentifiers = defaults.object(forKey: "enabledCalendarIdentifiers") as? [String] ?? []
+    }
+}
+```
+
+---
+
+### Step 6 — Meeting Model
+
+**File: `MeetingNyan/Models/Meeting.swift`**
+
+```swift
+import Foundation
+
+struct Meeting: Identifiable, Equatable {
+    let id: String
+    let title: String
+    let startDate: Date
+    let joinURL: URL?
+    let calendarIdentifier: String
+
+    init(id: String = UUID().uuidString, title: String, startDate: Date, joinURL: URL?, calendarIdentifier: String = "") {
+        self.id = id
+        self.title = title
+        self.startDate = startDate
+        self.joinURL = joinURL
+        self.calendarIdentifier = calendarIdentifier
+    }
+
+    var minutesUntilStart: Int {
+        Int(startDate.timeIntervalSinceNow / 60)
+    }
+
+    var formattedStartTime: String {
+        let formatter = DateFormatter()
+        formatter.timeStyle = .short
+        return formatter.string(from: startDate)
+    }
+}
+```
+
+---
+
+### Step 7 — Calendar Manager
+
+**File: `MeetingNyan/Calendar/CalendarManager.swift`**
+
+```swift
+import EventKit
+import Combine
+
+class CalendarManager: ObservableObject {
+    private let store = EKEventStore()
+    private let settings: AppSettings
+    private var pollTimer: Timer?
+    private var alreadyAlerted: Set<String> = []
+
+    @Published var upcomingMeetings: [Meeting] = []
+    @Published var allCalendars: [EKCalendar] = []
+
+    init(settings: AppSettings) {
+        self.settings = settings
+    }
+
+    func requestAccessAndStart() {
+        if #available(macOS 14.0, *) {
+            store.requestFullAccessToEvents { [weak self] granted, error in
+                DispatchQueue.main.async {
+                    if granted {
+                        self?.loadCalendars()
+                        self?.startPolling()
+                    } else {
+                        print("MeetingNyan: Calendar access denied — \(error?.localizedDescription ?? "unknown error")")
+                    }
+                }
+            }
+        } else {
+            store.requestAccess(to: .event) { [weak self] granted, error in
+                DispatchQueue.main.async {
+                    if granted {
+                        self?.loadCalendars()
+                        self?.startPolling()
+                    }
+                }
+            }
+        }
+    }
+
+    func loadCalendars() {
+        allCalendars = store.calendars(for: .event)
+        // Default: enable all calendars if none configured
+        if settings.enabledCalendarIdentifiers.isEmpty {
+            settings.enabledCalendarIdentifiers = allCalendars.map { $0.calendarIdentifier }
+        }
+    }
+
+    private func startPolling() {
+        // Poll every 30 seconds
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+            self?.checkForUpcomingMeetings()
+        }
+        // Also check immediately
+        checkForUpcomingMeetings()
+    }
+
+    func checkForUpcomingMeetings() {
+        let now = Date()
+        // Look ahead 30 minutes
+        let lookAheadInterval: TimeInterval = 30 * 60
+        let endDate = now.addingTimeInterval(lookAheadInterval)
+
+        let predicate = store.predicateForEvents(withStart: now, end: endDate, calendars: enabledCalendars())
+        let events = store.events(matching: predicate)
+
+        let meetings = events.compactMap { event -> Meeting? in
+            guard !event.isAllDay else { return nil }
+            let joinURL = extractJoinURL(from: event)
+            return Meeting(
+                id: event.eventIdentifier,
+                title: event.title ?? "Meeting",
+                startDate: event.startDate,
+                joinURL: joinURL,
+                calendarIdentifier: event.calendar.calendarIdentifier
+            )
+        }
+
+        DispatchQueue.main.async {
+            self.upcomingMeetings = meetings
+            self.triggerAlertsIfNeeded(meetings: meetings)
+        }
+    }
+
+    private func triggerAlertsIfNeeded(meetings: [Meeting]) {
+        for meeting in meetings {
+            let minutesUntil = meeting.minutesUntilStart
+            // Alert within the configured window, and not already alerted
+            if minutesUntil <= settings.alertMinutesBefore && minutesUntil >= 0 {
+                guard !alreadyAlerted.contains(meeting.id) else { continue }
+                alreadyAlerted.insert(meeting.id)
+                OverlayWindowController.shared.show(meeting: meeting)
+            }
+        }
+
+        // Clean up old alert IDs (meetings that have passed by >10 min)
+        let currentIDs = Set(meetings.map { $0.id })
+        alreadyAlerted = alreadyAlerted.intersection(currentIDs)
+    }
+
+    private func enabledCalendars() -> [EKCalendar]? {
+        guard !settings.enabledCalendarIdentifiers.isEmpty else { return nil }
+        return allCalendars.filter { settings.enabledCalendarIdentifiers.contains($0.calendarIdentifier) }
+    }
+
+    /// Extracts Zoom/Meet/Teams join URL from event URL or notes
+    private func extractJoinURL(from event: EKEvent) -> URL? {
+        // Check event URL first
+        if let url = event.url {
+            return url
+        }
+        // Scan notes for known meeting URL patterns
+        let patterns = [
+            "https://[\\w.-]+\\.zoom\\.us/[^\\s]+",
+            "https://meet\\.google\\.com/[^\\s]+",
+            "https://teams\\.microsoft\\.com/[^\\s]+",
+            "https://[\\w.-]+\\.webex\\.com/[^\\s]+",
+        ]
+        let notes = event.notes ?? ""
+        let location = event.location ?? ""
+        let searchText = notes + " " + location
+
+        for pattern in patterns {
+            if let range = searchText.range(of: pattern, options: .regularExpression) {
+                let urlString = String(searchText[range])
+                    .trimmingCharacters(in: CharacterSet(charactersIn: "<>\"'"))
+                if let url = URL(string: urlString) {
+                    return url
+                }
+            }
+        }
+        return nil
+    }
+
+    func nextMeetingSummary() -> String {
+        guard let next = upcomingMeetings.sorted(by: { $0.startDate < $1.startDate }).first else {
+            return "No upcoming meetings"
+        }
+        return "Next: \(next.title) at \(next.formattedStartTime)"
+    }
+}
+```
+
+---
+
+### Step 8 — Overlay Window Controller
+
+**File: `MeetingNyan/Overlay/OverlayWindowController.swift`**
+
+```swift
+import AppKit
+import SwiftUI
+
+class OverlayWindowController {
+    static let shared = OverlayWindowController()
+    private var windows: [NSWindow] = []
+    private var dismissTimer: Timer?
+    private let settings = AppSettings.shared
+
+    private init() {}
+
+    func show(meeting: Meeting) {
+        dismissTimer?.invalidate()
+        dismissAll()
+
+        let screens = settings.showOnAllDisplays ? NSScreen.screens : [NSScreen.main].compactMap { $0 }
+
+        for screen in screens {
+            let window = makeOverlayWindow(for: screen, meeting: meeting)
+            window.makeKeyAndOrderFront(nil)
+            windows.append(window)
+        }
+
+        // Auto-dismiss after configured duration
+        dismissTimer = Timer.scheduledTimer(withTimeInterval: TimeInterval(settings.overlayDurationSeconds), repeats: false) { [weak self] _ in
+            self?.dismissAll()
+        }
+    }
+
+    func dismissAll() {
+        windows.forEach { $0.orderOut(nil) }
+        windows.removeAll()
+        dismissTimer?.invalidate()
+    }
+
+    private func makeOverlayWindow(for screen: NSScreen, meeting: Meeting) -> NSWindow {
+        let window = NSWindow(
+            contentRect: screen.frame,
+            styleMask: .borderless,
+            backing: .buffered,
+            defer: false,
+            screen: screen
+        )
+
+        window.level = .screenSaver              // Above everything
+        window.isOpaque = false
+        window.backgroundColor = NSColor.black.withAlphaComponent(0.45)
+        window.ignoresMouseEvents = false
+        window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+
+        let overlayView = OverlayView(meeting: meeting) {
+            OverlayWindowController.shared.dismissAll()
+        }
+
+        window.contentView = NSHostingView(rootView: overlayView)
+        return window
+    }
+}
+```
+
+---
+
+### Step 9 — Overlay SwiftUI View
+
+**File: `MeetingNyan/Overlay/OverlayView.swift`**
+
+```swift
+import SwiftUI
+
+struct OverlayView: View {
+    let meeting: Meeting
+    let onDismiss: () -> Void
+
+    var body: some View {
+        ZStack {
+            // Semi-transparent dark background (window handles actual color)
+            Color.clear
+
+            // Nyan Cat animation layer
+            NyanCatView()
+
+            // Center HUD
+            MeetingHUDView(meeting: meeting, onDismiss: onDismiss)
+        }
+        .ignoresKeyboardInput()
+    }
+}
+
+struct MeetingHUDView: View {
+    let meeting: Meeting
+    let onDismiss: () -> Void
+
+    @State private var pulse = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+            // Meeting title
+            Text("⏰ Meeting Starting Now")
+                .font(.system(size: 18, weight: .semibold, design: .rounded))
+                .foregroundColor(.white.opacity(0.8))
+
+            Text(meeting.title)
+                .font(.system(size: 36, weight: .bold, design: .rounded))
+                .foregroundColor(.white)
+                .multilineTextAlignment(.center)
+                .shadow(color: .black.opacity(0.5), radius: 4, x: 0, y: 2)
+
+            Text(meeting.formattedStartTime)
+                .font(.system(size: 22, weight: .medium, design: .rounded))
+                .foregroundColor(.white.opacity(0.7))
+
+            HStack(spacing: 16) {
+                // Join button (shown only if URL is available)
+                if let url = meeting.joinURL {
+                    Button(action: {
+                        NSWorkspace.shared.open(url)
+                        onDismiss()
+                    }) {
+                        Text("🚀 Join Meeting")
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 32)
+                            .padding(.vertical, 14)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14)
+                                    .fill(Color.green)
+                                    .shadow(color: .green.opacity(0.6), radius: pulse ? 20 : 8)
+                            )
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                    .scaleEffect(pulse ? 1.05 : 1.0)
+                    .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulse)
+                }
+
+                // Dismiss button
+                Button(action: onDismiss) {
+                    Text("Dismiss")
+                        .font(.system(size: 16, weight: .medium, design: .rounded))
+                        .foregroundColor(.white.opacity(0.7))
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 14)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14)
+                                .fill(Color.white.opacity(0.15))
+                        )
+                }
+                .buttonStyle(PlainButtonStyle())
+            }
+        }
+        .padding(40)
+        .background(
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.black.opacity(0.55))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24)
+                        .stroke(Color.white.opacity(0.15), lineWidth: 1)
+                )
+        )
+        .onAppear { pulse = true }
+    }
+}
+```
+
+---
+
+### Step 10 — Nyan Cat Animation View
+
+**File: `MeetingNyan/Overlay/NyanCatView.swift`**
+
+```swift
+import SwiftUI
+
+/// Animated Nyan Cat that flies across the screen at a random vertical position.
+/// Uses a GIF-style sprite sheet animation with frame cycling.
+struct NyanCatView: View {
+    private let settings = AppSettings.shared
+
+    // Animation state
+    @State private var xPosition: CGFloat = -300
+    @State private var yPosition: CGFloat = 0
+    @State private var currentFrame: Int = 0
+
+    // Nyan Cat sprite frames — add PNG assets named nyan_0 through nyan_11
+    private let totalFrames = 12
+    private let frameInterval: TimeInterval = 0.06  // ~16fps
+
+    // Rainbow trail
+    @State private var rainbowTrailLength: CGFloat = 0
+
+    var body: some View {
+        GeometryReader { geo in
+            let catSize = CGSize(width: 100 * settings.nyanCatScale, height: 60 * settings.nyanCatScale)
+
+            ZStack(alignment: .leading) {
+                // Rainbow trail
+                RainbowTrailView(length: rainbowTrailLength, height: catSize.height * 0.6)
+                    .position(x: xPosition - rainbowTrailLength / 2, y: yPosition)
+
+                // Nyan Cat sprite
+                NyanCatSpriteView(currentFrame: currentFrame)
+                    .frame(width: catSize.width, height: catSize.height)
+                    .position(x: xPosition, y: yPosition)
+            }
+            .onAppear {
+                // Random vertical position (avoid very top/bottom)
+                let margin = catSize.height * 2
+                yPosition = CGFloat.random(in: margin...(geo.size.height - margin))
+
+                // Start off-screen left
+                xPosition = -catSize.width
+
+                startAnimation(screenWidth: geo.size.width, catWidth: catSize.width)
+            }
+        }
+        .ignoresSafeArea()
+    }
+
+    private func startAnimation(screenWidth: CGFloat, catWidth: CGFloat) {
+        let totalDistance = screenWidth + catWidth * 2
+        let duration = totalDistance / settings.nyanCatSpeed
+
+        // Move Nyan Cat across screen
+        withAnimation(.linear(duration: duration)) {
+            xPosition = screenWidth + catWidth
+            rainbowTrailLength = totalDistance
+        }
+
+        // Cycle sprite frames
+        Timer.scheduledTimer(withTimeInterval: frameInterval, repeats: true) { timer in
+            currentFrame = (currentFrame + 1) % totalFrames
+            // Stop when animation is done (approximately)
+            if xPosition >= screenWidth + catWidth {
+                timer.invalidate()
+            }
+        }
+    }
+}
+
+/// Renders the current Nyan Cat animation frame.
+/// Falls back to emoji if sprite assets are missing.
+struct NyanCatSpriteView: View {
+    let currentFrame: Int
+
+    var body: some View {
+        if let image = NSImage(named: "nyan_\(currentFrame)") {
+            Image(nsImage: image)
+                .resizable()
+                .interpolation(.none)  // Pixel-perfect for pixel art
+                .scaledToFit()
+        } else {
+            // Fallback: emoji-based Nyan Cat (no assets needed)
+            EmojiNyanCatView(frame: currentFrame)
+        }
+    }
+}
+
+/// Emoji fallback for when sprite assets are not yet added.
+struct EmojiNyanCatView: View {
+    let frame: Int
+
+    private let legFrames = ["🐾", "　", "🐾", "　"]
+    private let bodyOffsets: [CGFloat] = [0, -2, 0, 2]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ZStack {
+                Text("🍰")   // Pop-Tart body
+                    .font(.system(size: 48))
+                    .offset(y: bodyOffsets[frame % 4])
+                // Cat face overlay
+                Text("😺")
+                    .font(.system(size: 28))
+                    .offset(x: 18, y: bodyOffsets[frame % 4] - 4)
+            }
+            Text(legFrames[frame % 4])
+                .font(.system(size: 16))
+        }
+    }
+}
+
+/// Multi-color horizontal rainbow trail
+struct RainbowTrailView: View {
+    let length: CGFloat
+    let height: CGFloat
+
+    private let rainbowColors: [Color] = [
+        Color(red: 1.0, green: 0.0, blue: 0.0),   // Red
+        Color(red: 1.0, green: 0.5, blue: 0.0),   // Orange
+        Color(red: 1.0, green: 1.0, blue: 0.0),   // Yellow
+        Color(red: 0.0, green: 0.8, blue: 0.0),   // Green
+        Color(red: 0.0, green: 0.4, blue: 1.0),   // Blue
+        Color(red: 0.5, green: 0.0, blue: 1.0),   // Violet
+    ]
+
+    var body: some View {
+        VStack(spacing: 2) {
+            ForEach(0..<rainbowColors.count, id: \.self) { i in
+                Rectangle()
+                    .fill(rainbowColors[i])
+                    .frame(width: length, height: height / CGFloat(rainbowColors.count))
+            }
+        }
+        .frame(width: length, height: height)
+    }
+}
+```
+
+---
+
+### Step 11 — Sprite Assets
+
+Add Nyan Cat sprite frames to `Assets.xcassets/NyanCat/`:
+
+- Name frames: `nyan_0`, `nyan_1`, ... `nyan_11` (12 frames for smooth loop)
+- Recommended resolution: **100×60px** per frame (pixel art, do not anti-alias)
+- Source: Use frames from the public domain Nyan Cat pixel art, or generate with any sprite tool
+- The app includes an emoji fallback (`EmojiNyanCatView`) if assets are missing, so the app works without sprites
+
+**To add a Nyan Cat audio file:**
+- Download `nyan_cat.mp3` (Creative Commons)
+- Add to `Assets.xcassets` or bundle root
+- Reference in `SoundManager` (Step 12)
+
+---
+
+### Step 12 — Sound Manager
+
+**File: `MeetingNyan/Overlay/SoundManager.swift`**
+
+```swift
+import AVFoundation
+
+class SoundManager {
+    static let shared = SoundManager()
+    private var player: AVAudioPlayer?
+
+    func playNyanCat() {
+        guard AppSettings.shared.playSound else { return }
+        guard let url = Bundle.main.url(forResource: "nyan_cat", withExtension: "mp3") else { return }
+        player = try? AVAudioPlayer(contentsOf: url)
+        player?.numberOfLoops = -1   // Loop until dismissed
+        player?.play()
+    }
+
+    func stop() {
+        player?.stop()
+        player = nil
+    }
+}
+```
+
+Call `SoundManager.shared.playNyanCat()` from `OverlayWindowController.show()` and `SoundManager.shared.stop()` from `dismissAll()`.
+
+---
+
+### Step 13 — Preferences View
+
+**File: `MeetingNyan/Preferences/PreferencesView.swift`**
+
+```swift
+import SwiftUI
+import EventKit
+
+struct PreferencesView: View {
+    @ObservedObject private var settings = AppSettings.shared
+    @StateObject private var calendarManager = CalendarManager(settings: AppSettings.shared)
+
+    var body: some View {
+        Form {
+            Section("Alert Timing") {
+                Stepper("Alert \(settings.alertMinutesBefore) min before meeting",
+                        value: $settings.alertMinutesBefore, in: 1...30)
+
+                Stepper("Overlay stays for \(settings.overlayDurationSeconds) seconds",
+                        value: $settings.overlayDurationSeconds, in: 5...120)
+            }
+
+            Section("Nyan Cat") {
+                HStack {
+                    Text("Speed")
+                    Slider(value: $settings.nyanCatSpeed, in: 100...800, step: 50)
+                    Text("\(Int(settings.nyanCatSpeed)) pt/s")
+                        .frame(width: 70)
+                }
+                HStack {
+                    Text("Size")
+                    Slider(value: $settings.nyanCatScale, in: 0.5...4.0, step: 0.5)
+                    Text("×\(String(format: "%.1f", settings.nyanCatScale))")
+                        .frame(width: 40)
+                }
+                Toggle("Play Nyan Cat sound", isOn: $settings.playSound)
+                Toggle("Show on all displays", isOn: $settings.showOnAllDisplays)
+            }
+
+            Section("Calendars to Monitor") {
+                ForEach(calendarManager.allCalendars, id: \.calendarIdentifier) { calendar in
+                    Toggle(calendar.title, isOn: Binding(
+                        get: { settings.enabledCalendarIdentifiers.contains(calendar.calendarIdentifier) },
+                        set: { enabled in
+                            if enabled {
+                                settings.enabledCalendarIdentifiers.append(calendar.calendarIdentifier)
+                            } else {
+                                settings.enabledCalendarIdentifiers.removeAll { $0 == calendar.calendarIdentifier }
+                            }
+                        }
+                    ))
+                }
+            }
+
+            Section("Testing") {
+                Button("🐱 Trigger Test Overlay Now") {
+                    OverlayWindowController.shared.show(meeting: Meeting(
+                        title: "Daily Standup",
+                        startDate: Date(),
+                        joinURL: URL(string: "https://zoom.us"),
+                        calendarIdentifier: ""
+                    ))
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .padding()
+        .frame(width: 480)
+        .onAppear { calendarManager.requestAccessAndStart() }
+    }
+}
+```
+
+---
+
+## Key Implementation Notes
+
+### Calendar Access (macOS 14+)
+Use `requestFullAccessToEvents()` on macOS 14+, `requestAccess(to:)` on older versions. Already handled in `CalendarManager`.
+
+### Window Level
+Use `.screenSaver` level for the overlay window — this floats above fullscreen apps, screensavers, and Dock. If you want it above the screensaver too, use `.statusBar` + 1.
+
+### Multi-display
+`NSScreen.screens` returns all connected displays. The overlay loops and creates one window per screen.
+
+### Nyan Cat Sprites
+The app ships an emoji fallback so it works immediately. Replace with real sprites by adding PNG frames to `Assets.xcassets`. Good free sources:
+- https://www.nyan.cat (original)
+- Search "Nyan Cat sprite sheet" on OpenGameArt.org
+
+### Meeting URL Extraction
+`CalendarManager.extractJoinURL` scans event URL, notes, and location for Zoom/Meet/Teams/Webex links via regex.
+
+### Alert Deduplication
+`alreadyAlerted` is an in-memory Set — it resets on app relaunch. Meetings from the same day won't re-alert after a restart (by design; add persistence if needed).
+
+---
+
+## Build & Run
+
+```bash
+# Open in Xcode
+open MeetingNyan.xcodeproj
+
+# Or build from CLI
+xcodebuild -project MeetingNyan.xcodeproj -scheme MeetingNyan -configuration Debug build
+```
+
+Grant Calendar access when prompted on first launch. Use **"🐱 Test Alert"** from the menu bar icon to preview the overlay without waiting for a real meeting.
+
+---
+
+## Future Enhancements (Out of Scope for v1)
+
+- [ ] Launch at login (via `SMAppService`)
+- [ ] Snooze button (re-alert in N minutes)
+- [ ] Custom animation themes (not just Nyan Cat)
+- [ ] Per-meeting override (skip alert for specific events)
+- [ ] iCloud Calendar / Google Calendar support (via CalDAV — needs separate entitlement)

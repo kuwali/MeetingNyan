@@ -6,41 +6,121 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		19E55587FB7F3F3316FBDA27 /* CalendarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF84B7EAFA9700855C01466C /* CalendarManager.swift */; };
+		2003AA610B60C8B99E704AF8 /* Meeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A701B139770D34175512951 /* Meeting.swift */; };
+		3B53E0C9FF0E249BF3724D3B /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D842D513240D93E905726734 /* OverlayView.swift */; };
+		41641451BFF9E448073CDE2E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1855FE5C1F8A74D4CC088F /* AppDelegate.swift */; };
+		740DB4CB9BFB1C5AA7152614 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE34833EE538FDDF30DE49A0 /* SoundManager.swift */; };
+		AA695591E7E8C34A5BEED53F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F127772651E26C76E375AEA9 /* Assets.xcassets */; };
+		B27C7541FACA8E4AA1DA7072 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38D6E7893F24541300C52D2 /* PreferencesView.swift */; };
+		BAEA596F6D4F255E05402CA9 /* NyanCatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12814F1D1C728C9A3B50D28 /* NyanCatView.swift */; };
+		C8613DA300972791A3184BEE /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDA3261134C1B7D069C037FC /* AppSettings.swift */; };
+		D47A73DC10430A8D7D1B9240 /* MeetingNyanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C8F8F6179318F32A8D59F3A /* MeetingNyanApp.swift */; };
+		DC69BBE48DCC390F3E214F55 /* OverlayWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5DBDB8B2032AC10E9721BB /* OverlayWindowController.swift */; };
+		DC858C4E563195D21FE5DB7B /* MenuBarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C45EC0BC84A77A73CAC9E9 /* MenuBarManager.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		70F4DB4C2FC86F230040ED46 /* MeetingNyan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeetingNyan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A701B139770D34175512951 /* Meeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meeting.swift; sourceTree = "<group>"; };
+		0C41AC7F8EA20860CDDB92F7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3C8F8F6179318F32A8D59F3A /* MeetingNyanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingNyanApp.swift; sourceTree = "<group>"; };
+		5E5DBDB8B2032AC10E9721BB /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
+		B12814F1D1C728C9A3B50D28 /* NyanCatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NyanCatView.swift; sourceTree = "<group>"; };
+		BDA3261134C1B7D069C037FC /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		C38D6E7893F24541300C52D2 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		CE34833EE538FDDF30DE49A0 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
+		CF1855FE5C1F8A74D4CC088F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		CF84B7EAFA9700855C01466C /* CalendarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarManager.swift; sourceTree = "<group>"; };
+		D842D513240D93E905726734 /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
+		EFE3AE30E20AF83F6C095D1E /* MeetingNyan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MeetingNyan.entitlements; sourceTree = "<group>"; };
+		F127772651E26C76E375AEA9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F1714F8943A4CB9C48076BFB /* MeetingNyan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeetingNyan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F7C45EC0BC84A77A73CAC9E9 /* MenuBarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		70F4DB4E2FC86F230040ED46 /* MeetingNyan */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
+/* Begin PBXGroup section */
+		0C8483750A1D6643C078484B /* MeetingNyan */ = {
+			isa = PBXGroup;
+			children = (
+				F127772651E26C76E375AEA9 /* Assets.xcassets */,
+				0C41AC7F8EA20860CDDB92F7 /* Info.plist */,
+				EFE3AE30E20AF83F6C095D1E /* MeetingNyan.entitlements */,
+				663F6344D565E09AFB972C60 /* App */,
+				D782704E79BE4F0A64038799 /* Calendar */,
+				A4D961A954BD89342E3DCF60 /* MenuBar */,
+				5F1E6D9113A91569D7BE8A9A /* Models */,
+				D45720295FE3F6BC6B9946BE /* Overlay */,
+				8FAD69A2BBC870ED47D96D50 /* Preferences */,
+			);
 			path = MeetingNyan;
 			sourceTree = "<group>";
 		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		70F4DB492FC86F230040ED46 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
-/* Begin PBXGroup section */
-		70F4DB432FC86F230040ED46 = {
+		5F1E6D9113A91569D7BE8A9A /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				70F4DB4E2FC86F230040ED46 /* MeetingNyan */,
-				70F4DB4D2FC86F230040ED46 /* Products */,
+				BDA3261134C1B7D069C037FC /* AppSettings.swift */,
+				0A701B139770D34175512951 /* Meeting.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		663F6344D565E09AFB972C60 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CF1855FE5C1F8A74D4CC088F /* AppDelegate.swift */,
+				3C8F8F6179318F32A8D59F3A /* MeetingNyanApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8FAD69A2BBC870ED47D96D50 /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				C38D6E7893F24541300C52D2 /* PreferencesView.swift */,
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
+		A4D961A954BD89342E3DCF60 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				F7C45EC0BC84A77A73CAC9E9 /* MenuBarManager.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		D45720295FE3F6BC6B9946BE /* Overlay */ = {
+			isa = PBXGroup;
+			children = (
+				B12814F1D1C728C9A3B50D28 /* NyanCatView.swift */,
+				D842D513240D93E905726734 /* OverlayView.swift */,
+				5E5DBDB8B2032AC10E9721BB /* OverlayWindowController.swift */,
+				CE34833EE538FDDF30DE49A0 /* SoundManager.swift */,
+			);
+			path = Overlay;
+			sourceTree = "<group>";
+		};
+		D782704E79BE4F0A64038799 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				CF84B7EAFA9700855C01466C /* CalendarManager.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		DA2EFDB8FC4A4703974269AA = {
+			isa = PBXGroup;
+			children = (
+				0C8483750A1D6643C078484B /* MeetingNyan */,
+				FF2B7672387016F5090F4190 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		70F4DB4D2FC86F230040ED46 /* Products */ = {
+		FF2B7672387016F5090F4190 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				70F4DB4C2FC86F230040ED46 /* MeetingNyan.app */,
+				F1714F8943A4CB9C48076BFB /* MeetingNyan.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,91 +128,98 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		70F4DB4B2FC86F230040ED46 /* MeetingNyan */ = {
+		BB54215EB9F66D39B6176406 /* MeetingNyan */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 70F4DB592FC86F240040ED46 /* Build configuration list for PBXNativeTarget "MeetingNyan" */;
+			buildConfigurationList = A6F4445C575D7DD502B678F3 /* Build configuration list for PBXNativeTarget "MeetingNyan" */;
 			buildPhases = (
-				70F4DB482FC86F230040ED46 /* Sources */,
-				70F4DB492FC86F230040ED46 /* Frameworks */,
-				70F4DB4A2FC86F230040ED46 /* Resources */,
+				5F1E0A1B6770B02ED2C17D17 /* Sources */,
+				8B5247BCAE3C98DC1E4F810C /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				70F4DB4E2FC86F230040ED46 /* MeetingNyan */,
-			);
 			name = MeetingNyan;
 			packageProductDependencies = (
 			);
 			productName = MeetingNyan;
-			productReference = 70F4DB4C2FC86F230040ED46 /* MeetingNyan.app */;
+			productReference = F1714F8943A4CB9C48076BFB /* MeetingNyan.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		70F4DB442FC86F230040ED46 /* Project object */ = {
+		E063F45A010F6A91C407A623 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2620;
-				LastUpgradeCheck = 2620;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					70F4DB4B2FC86F230040ED46 = {
-						CreatedOnToolsVersion = 26.2;
+					BB54215EB9F66D39B6176406 = {
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = 70F4DB472FC86F230040ED46 /* Build configuration list for PBXProject "MeetingNyan" */;
+			buildConfigurationList = 5933DAF1684D4913E6AE02EB /* Build configuration list for PBXProject "MeetingNyan" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = 70F4DB432FC86F230040ED46;
+			mainGroup = DA2EFDB8FC4A4703974269AA;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 70F4DB4D2FC86F230040ED46 /* Products */;
+			productRefGroup = FF2B7672387016F5090F4190 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				70F4DB4B2FC86F230040ED46 /* MeetingNyan */,
+				BB54215EB9F66D39B6176406 /* MeetingNyan */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		70F4DB4A2FC86F230040ED46 /* Resources */ = {
+		8B5247BCAE3C98DC1E4F810C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA695591E7E8C34A5BEED53F /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		70F4DB482FC86F230040ED46 /* Sources */ = {
+		5F1E0A1B6770B02ED2C17D17 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				41641451BFF9E448073CDE2E /* AppDelegate.swift in Sources */,
+				C8613DA300972791A3184BEE /* AppSettings.swift in Sources */,
+				19E55587FB7F3F3316FBDA27 /* CalendarManager.swift in Sources */,
+				2003AA610B60C8B99E704AF8 /* Meeting.swift in Sources */,
+				D47A73DC10430A8D7D1B9240 /* MeetingNyanApp.swift in Sources */,
+				DC858C4E563195D21FE5DB7B /* MenuBarManager.swift in Sources */,
+				BAEA596F6D4F255E05402CA9 /* NyanCatView.swift in Sources */,
+				3B53E0C9FF0E249BF3724D3B /* OverlayView.swift in Sources */,
+				DC69BBE48DCC390F3E214F55 /* OverlayWindowController.swift in Sources */,
+				B27C7541FACA8E4AA1DA7072 /* PreferencesView.swift in Sources */,
+				740DB4CB9BFB1C5AA7152614 /* SoundManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		70F4DB572FC86F240040ED46 /* Debug */ = {
+		641446ED4D82F05D5BE8A345 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -160,17 +247,15 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 684TA3SUSC;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
 					"$(inherited)",
+					"DEBUG=1",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -178,25 +263,46 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
-		70F4DB582FC86F240040ED46 /* Release */ = {
+		71542A1C965E2050A8AA7519 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MeetingNyan/MeetingNyan.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = MeetingNyan/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.speakbuddy.MeetingNyan;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		DE390B84438829C017BB3095 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -224,11 +330,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 684TA3SUSC;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -236,101 +340,59 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
-		70F4DB5A2FC86F240040ED46 /* Debug */ = {
+		E57D660E19044476F8DF36A5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MeetingNyan/MeetingNyan.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 684TA3SUSC;
-				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_FILE = MeetingNyan/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.vibe.kowding.MeetingNyan;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.speakbuddy.MeetingNyan;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
 			};
 			name = Debug;
-		};
-		70F4DB5B2FC86F240040ED46 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 684TA3SUSC;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.vibe.kowding.MeetingNyan;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		70F4DB472FC86F230040ED46 /* Build configuration list for PBXProject "MeetingNyan" */ = {
+		5933DAF1684D4913E6AE02EB /* Build configuration list for PBXProject "MeetingNyan" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				70F4DB572FC86F240040ED46 /* Debug */,
-				70F4DB582FC86F240040ED46 /* Release */,
+				641446ED4D82F05D5BE8A345 /* Debug */,
+				DE390B84438829C017BB3095 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		70F4DB592FC86F240040ED46 /* Build configuration list for PBXNativeTarget "MeetingNyan" */ = {
+		A6F4445C575D7DD502B678F3 /* Build configuration list for PBXNativeTarget "MeetingNyan" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				70F4DB5A2FC86F240040ED46 /* Debug */,
-				70F4DB5B2FC86F240040ED46 /* Release */,
+				E57D660E19044476F8DF36A5 /* Debug */,
+				71542A1C965E2050A8AA7519 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 70F4DB442FC86F230040ED46 /* Project object */;
+	rootObject = E063F45A010F6A91C407A623 /* Project object */;
 }

@@ -1,0 +1,40 @@
+name: MeetingNyan
+options:
+  bundleIdPrefix: jp.speakbuddy
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  xcodeVersion: "16.0"
+
+targets:
+  MeetingNyan:
+    type: application
+    platform: macOS
+    sources:
+      - path: MeetingNyan
+        excludes:
+          - "**/*.xcodeproj/**"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.speakbuddy.MeetingNyan
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        SWIFT_VERSION: "5.10"
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_FILE: MeetingNyan/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MeetingNyan/MeetingNyan.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+    info:
+      path: MeetingNyan/Info.plist
+      properties:
+        CFBundleName: MeetingNyan
+        CFBundleDisplayName: MeetingNyan
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSUIElement: true
+        NSCalendarsUsageDescription: "MeetingNyan needs calendar access to alert you before meetings."
+        NSPrincipalClass: NSApplication
+    entitlements:
+      path: MeetingNyan/MeetingNyan.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.personal-information.calendars: true
