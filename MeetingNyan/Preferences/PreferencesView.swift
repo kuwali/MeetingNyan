@@ -51,6 +51,41 @@ struct PreferencesView: View {
                 }
             }
 
+            Section("Upcoming Meetings (next 30 min)") {
+                if calendarManager.upcomingMeetings.isEmpty {
+                    Text("No upcoming meetings detected")
+                        .foregroundColor(.secondary)
+                } else {
+                    ForEach(calendarManager.upcomingMeetings.sorted(by: { $0.startDate < $1.startDate })) { meeting in
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text(meeting.title)
+                                    .fontWeight(.medium)
+                                Spacer()
+                                Text(meeting.formattedStartTime)
+                                    .foregroundColor(.secondary)
+                                    .font(.subheadline)
+                            }
+                            if let url = meeting.joinURL {
+                                Text(url.absoluteString)
+                                    .font(.caption)
+                                    .foregroundColor(.accentColor)
+                                    .lineLimit(1)
+                                    .truncationMode(.middle)
+                            } else {
+                                Text("No join URL detected")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
+                Button("Refresh") {
+                    calendarManager.checkForUpcomingMeetings()
+                }
+            }
+
             Section("Testing") {
                 Button("Trigger Test Overlay") {
                     OverlayWindowController.shared.show(meeting: Meeting(
