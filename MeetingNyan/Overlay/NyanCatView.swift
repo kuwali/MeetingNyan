@@ -10,7 +10,7 @@ struct NyanCatView: View {
     @State private var rainbowTrailLength: CGFloat = 0
     @State private var ready = false
 
-    private let totalFrames = 12
+    private let totalFrames = 4
     private let frameTimer = Timer.publish(every: 0.06, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -59,7 +59,7 @@ struct NyanCatSpriteView: View {
                 .interpolation(.none)
                 .scaledToFit()
         } else {
-            EmojiNyanCatView(frame: currentFrame)
+            NyanCatPixelView(frame: currentFrame)
         }
     }
 }

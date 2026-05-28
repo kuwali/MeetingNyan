@@ -7,6 +7,7 @@ struct OverlayView: View {
     var body: some View {
         ZStack {
             Color.clear
+            StarFieldView()
             NyanCatView()
             MeetingHUDView(meeting: meeting, onDismiss: onDismiss)
         }
@@ -72,14 +73,14 @@ struct MeetingHUDView: View {
             }
         }
         .padding(40)
-        .background(
+        .background {
             RoundedRectangle(cornerRadius: 24)
-                .fill(Color.black.opacity(0.55))
+                .fill(.ultraThinMaterial)
                 .overlay(
                     RoundedRectangle(cornerRadius: 24)
-                        .stroke(Color.white.opacity(0.15), lineWidth: 1)
+                        .stroke(Color.white.opacity(0.25), lineWidth: 1)
                 )
-        )
+        }
         .onAppear { pulse = true }
     }
 }

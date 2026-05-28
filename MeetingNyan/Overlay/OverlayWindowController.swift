@@ -50,7 +50,7 @@ class OverlayWindowController {
         )
         window.level = .screenSaver
         window.isOpaque = false
-        window.backgroundColor = NSColor.black.withAlphaComponent(0.45)
+        window.backgroundColor = NSColor(red: 0.02, green: 0.02, blue: 0.10, alpha: 0.92)
         window.ignoresMouseEvents = false
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
 

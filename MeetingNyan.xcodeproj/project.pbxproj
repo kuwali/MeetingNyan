@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0BDBE3DBE163BC3CFC69AF5F /* NyanCatPixelArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA8431AAD05978AF5908A79 /* NyanCatPixelArt.swift */; };
 		19E55587FB7F3F3316FBDA27 /* CalendarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF84B7EAFA9700855C01466C /* CalendarManager.swift */; };
 		2003AA610B60C8B99E704AF8 /* Meeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A701B139770D34175512951 /* Meeting.swift */; };
 		3B53E0C9FF0E249BF3724D3B /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D842D513240D93E905726734 /* OverlayView.swift */; };
 		41641451BFF9E448073CDE2E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1855FE5C1F8A74D4CC088F /* AppDelegate.swift */; };
+		5590A99C0E7471FB57EA9AA1 /* StarFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB8D9E6D7EC3379830C84AB1 /* StarFieldView.swift */; };
 		740DB4CB9BFB1C5AA7152614 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE34833EE538FDDF30DE49A0 /* SoundManager.swift */; };
 		AA695591E7E8C34A5BEED53F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F127772651E26C76E375AEA9 /* Assets.xcassets */; };
 		B27C7541FACA8E4AA1DA7072 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38D6E7893F24541300C52D2 /* PreferencesView.swift */; };
@@ -27,12 +29,14 @@
 		3C8F8F6179318F32A8D59F3A /* MeetingNyanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingNyanApp.swift; sourceTree = "<group>"; };
 		5E5DBDB8B2032AC10E9721BB /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
 		B12814F1D1C728C9A3B50D28 /* NyanCatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NyanCatView.swift; sourceTree = "<group>"; };
+		BCA8431AAD05978AF5908A79 /* NyanCatPixelArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NyanCatPixelArt.swift; sourceTree = "<group>"; };
 		BDA3261134C1B7D069C037FC /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		C38D6E7893F24541300C52D2 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		CE34833EE538FDDF30DE49A0 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		CF1855FE5C1F8A74D4CC088F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		CF84B7EAFA9700855C01466C /* CalendarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarManager.swift; sourceTree = "<group>"; };
 		D842D513240D93E905726734 /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
+		EB8D9E6D7EC3379830C84AB1 /* StarFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarFieldView.swift; sourceTree = "<group>"; };
 		EFE3AE30E20AF83F6C095D1E /* MeetingNyan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MeetingNyan.entitlements; sourceTree = "<group>"; };
 		F127772651E26C76E375AEA9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F1714F8943A4CB9C48076BFB /* MeetingNyan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeetingNyan.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -93,10 +97,12 @@
 		D45720295FE3F6BC6B9946BE /* Overlay */ = {
 			isa = PBXGroup;
 			children = (
+				BCA8431AAD05978AF5908A79 /* NyanCatPixelArt.swift */,
 				B12814F1D1C728C9A3B50D28 /* NyanCatView.swift */,
 				D842D513240D93E905726734 /* OverlayView.swift */,
 				5E5DBDB8B2032AC10E9721BB /* OverlayWindowController.swift */,
 				CE34833EE538FDDF30DE49A0 /* SoundManager.swift */,
+				EB8D9E6D7EC3379830C84AB1 /* StarFieldView.swift */,
 			);
 			path = Overlay;
 			sourceTree = "<group>";
@@ -201,11 +207,13 @@
 				2003AA610B60C8B99E704AF8 /* Meeting.swift in Sources */,
 				D47A73DC10430A8D7D1B9240 /* MeetingNyanApp.swift in Sources */,
 				DC858C4E563195D21FE5DB7B /* MenuBarManager.swift in Sources */,
+				0BDBE3DBE163BC3CFC69AF5F /* NyanCatPixelArt.swift in Sources */,
 				BAEA596F6D4F255E05402CA9 /* NyanCatView.swift in Sources */,
 				3B53E0C9FF0E249BF3724D3B /* OverlayView.swift in Sources */,
 				DC69BBE48DCC390F3E214F55 /* OverlayWindowController.swift in Sources */,
 				B27C7541FACA8E4AA1DA7072 /* PreferencesView.swift in Sources */,
 				740DB4CB9BFB1C5AA7152614 /* SoundManager.swift in Sources */,
+				5590A99C0E7471FB57EA9AA1 /* StarFieldView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
